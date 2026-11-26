@@ -1,0 +1,9 @@
+{
+  "name": "rotor_logic",
+  "version": "0.1.0",
+  "description": "Pure rotor calibration and safety state machine logic (native-testable)",
+  "build": {
+    "includeDir": "include",
+    "srcDir": "src"
+  }
+}

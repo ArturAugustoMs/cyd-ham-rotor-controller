@@ -1,0 +1,57 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYD HAM Rotor - Instalador Web | PU5ASM</title>
+<style>
+  :root { color-scheme: dark; --bg:#08101d; --panel:#131d31; --border:#263554; --cyan:#3dd6b0; --text:#eaf0fb; --muted:#9fb0c9; --warn:#ffb020; }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:linear-gradient(180deg,#08101d,#111b2e);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+  main{width:min(900px,100%)}
+  header{text-align:center;margin-bottom:24px}
+  .brand{display:inline-block;padding:5px 14px;border:1px solid var(--cyan);border-radius:999px;color:var(--cyan);font-weight:700;letter-spacing:.08em;font-size:13px}
+  h1{margin:16px 0 8px;font-size:clamp(28px,5vw,42px)} header p{color:var(--muted);max-width:680px;margin:0 auto}
+  .card{background:rgba(19,29,49,.96);border:1px solid var(--border);border-radius:18px;padding:24px;display:grid;grid-template-columns:1fr;gap:18px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  .version{color:var(--cyan);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+  h2{margin:0 0 10px;font-size:24px} .hint{color:var(--muted);font-size:14px;margin:14px 0 0}
+  .warn{background:rgba(255,176,32,.1);border:1px solid rgba(255,176,32,.35);color:#ffd48a;padding:12px 14px;border-radius:10px;font-size:14px}
+  esp-web-install-button{--esp-tools-button-color:var(--cyan);--esp-tools-button-text-color:#08101d;--esp-tools-button-border-radius:10px;display:block;margin-top:18px}
+  esp-web-install-button button{font:700 16px system-ui,Segoe UI,Arial,sans-serif;padding:13px 26px;border:0;cursor:pointer}
+  a{color:var(--cyan)} footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px;line-height:1.6}
+</style>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+</head>
+<body>
+<main>
+  <header>
+    <span class="brand">PU5ASM &middot; ARTUR MS</span>
+    <h1>CYD HAM Rotor Controller</h1>
+    <p>Instalador web para ESP32-2432S028 (CYD 2.8"). Grave o firmware pelo USB usando Chrome ou Edge.</p>
+  </header>
+  <section class="card">
+    <div>
+      <p class="version" id="version">Carregando versao...</p>
+      <h2>Instalar / Atualizar firmware</h2>
+      <p>Conecte o CYD, clique em instalar, selecione a porta serial e aguarde a gravacao. O instalador grava bootloader, particoes e firmware.</p>
+      <div class="warn"><strong>Seguranca:</strong> `ROTOR_POWER_CONTROL_ENABLED=0` por padrao. Este firmware nao deve energizar reles/motor ate validacao fisica completa. Nao conecte carga/motor antes da bancada.</div>
+      <esp-web-install-button manifest="firmware/manifest.json">
+        <button slot="activate">Instalar / Atualizar</button>
+        <span slot="unsupported">Este navegador nao suporta Web Serial. Use Google Chrome ou Microsoft Edge.</span>
+        <span slot="not-allowed">A gravacao exige HTTPS. Abra esta pagina pelo GitHub Pages.</span>
+      </esp-web-install-button>
+      <p class="hint">Apos gravar, o dispositivo pode abrir o AP <b>CYD-ROTOR-SETUP</b> para configuracao inicial. A senha Wi-Fi nao e exibida nem registrada em log.</p>
+    </div>
+  </section>
+  <footer>
+    <div><strong>PU5ASM</strong> &middot; Artur MS</div>
+    <div><a href="https://github.com/ArturAugustoMs/cyd-ham-rotor-controller">Codigo-fonte e documentacao</a> &middot; Atualizado via GitHub Actions</div>
+  </footer>
+</main>
+<script>
+  fetch('firmware/manifest.json').then(r=>r.json()).then(j=>{
+    document.getElementById('version').textContent='Versao ' + j.version;
+  }).catch(()=>{ document.getElementById('version').textContent='Versao local'; });
+</script>
+</body>
+</html>
